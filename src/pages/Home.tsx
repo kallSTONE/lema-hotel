@@ -41,7 +41,7 @@ const culturalTours = [
     description:
       'Discover memorable moments and important cultural events taking place in Hossana City.',
   },
-  {
+  { 
     image: '/assets/Images/tour/tour4.webp',
     title: 'The Hadiya "Yahudie" annual festival',
     description:
@@ -57,7 +57,7 @@ const heroImages = [
   { desktop: photos.room, mobile:photos.room },
   { desktop: photos.heroFourth, mobile: photos.heroFourthMobile },
   { desktop: photos.heroFifth, mobile: photos.heroFifthMobile },
-];
+]; 
 
 const services = [
   {

@@ -325,7 +325,7 @@ export const t = {
     value3Desc: { en: 'Our spaces are designed for rest — no noise, no rush, just ease.', am: 'ለመውለድ የተዘጋጁ ቦታዎች — ያለ ድምፅ፣ ያለ ትንኮስ።', had: 'Spaces for rest.' },
     teamTitle: { en: 'The people of Lema', am: 'የሌም ሰዎች', had: 'Lemma people' },
     teamSubtitle: { en: 'Meet the team that makes your stay feel like home.', am: 'ቆይታዎን እንደ ቤት የሚያደርጉትን አስተናጋጅ ይተዋወቁ።', had: 'Meet the team.' },
-  },
+  }, 
   nearby: {
     title: { en: 'Nearby Attractions', am: 'በአቅራቢያ ያሉ ቦታዎች', had: 'Kaareshshu' },
     subtitle: { en: 'Explore the wonders around Hossana — ancient stones, waterfalls, and mountains.', am: 'በሆሳዕና አካባቢ ያሉ ቦታዎችን ይመልከቱ።', had: 'Explore around Hossana.' },
@@ -370,3 +370,4 @@ export const t = {
 };
 
 export type TranslationKey = typeof t;
+ 
