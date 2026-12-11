@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Coffee, Play, Sparkles, Star, Utensils, X, Bed, UtensilsCrossed, Building2, Wifi } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Coffee, Play, Sparkles, Star, Utensils, X, Bed, UtensilsCrossed, Building2, Wifi } from 'lucide-react';
 import { useLang } from '@/context/LangContext';
 import { t, tr, rooms } from '@/data/content';
    
@@ -143,7 +143,7 @@ export default function Home({ onBook }: { onBook: () => void }) {
   const [heroIndex, setHeroIndex] = useState(0);
   const [isVideoOpen, setIsVideoOpen] = useState(false);
   const [activeService, setActiveService] = useState<string | null>(null);
-  const [showAllReviews, setShowAllReviews] = useState(false);
+  const [activeReviewIndex, setActiveReviewIndex] = useState(1);
     
   useEffect(() => {
     setHeroIndex(0);
@@ -179,6 +179,12 @@ export default function Home({ onBook }: { onBook: () => void }) {
     tr(t.hero.title1, lang), 
     tr(t.hero.welcome, lang)
   ];
+
+  const moveReview = (direction: -1 | 1) => {
+    setActiveReviewIndex((current) =>
+      (current + direction + guestReviews.length) % guestReviews.length
+    );
+  };
 
   return (
     <main>
@@ -364,38 +370,74 @@ export default function Home({ onBook }: { onBook: () => void }) {
             </div>
           </div>
 
-          <div className="guest-reviews-grid" id="guest-reviews-grid">
-            {guestReviews.slice(0, showAllReviews ? guestReviews.length : 3).map((review) => (
-              <article className="guest-review-card" key={review.name}>
-                <div className="guest-review-stars" role="img" aria-label="5 out of 5 stars">
-                  {Array.from({ length: 5 }, (_, index) => (
-                    <Star key={index} size={15} fill="currentColor" />
-                  ))}
-                </div>
-                <blockquote>{review.text}</blockquote>
-                <p className="guest-review-experience">
-                  <span>Guest experience</span>
-                  {review.experience}
-                </p>
-                <div className="guest-review-footer">
-                  <strong>{review.name}</strong>
-                  <span className="guest-review-source"><GoogleMark />Google review</span>
-                </div>
-              </article>
-            ))}
+          <div className="guest-reviews-carousel" role="region" aria-roledescription="carousel" aria-label="Guest reviews">
+            <div className="guest-review-stage" aria-live="polite">
+              {[-1, 0, 1].map((offset) => {
+                const reviewIndex =
+                  (activeReviewIndex + offset + guestReviews.length) % guestReviews.length;
+                const review = guestReviews[reviewIndex];
+                const isActive = offset === 0;
+
+                return (
+                  <article
+                    className={`guest-review-card ${isActive ? 'is-active' : 'is-neighbor'}`}
+                    key={offset}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`Review ${reviewIndex + 1} of ${guestReviews.length} by ${review.name}`}
+                    aria-hidden={!isActive}
+                  >
+                    <div className="guest-review-stars" role="img" aria-label="5 out of 5 stars">
+                      {Array.from({ length: 5 }, (_, index) => (
+                        <Star key={index} size={15} fill="currentColor" />
+                      ))}
+                    </div>
+                    <blockquote>{review.text}</blockquote>
+                    <p className="guest-review-experience">
+                      <span>Guest experience</span>
+                      {review.experience}
+                    </p>
+                    <div className="guest-review-footer">
+                      <strong>{review.name}</strong>
+                      <span className="guest-review-source"><GoogleMark />Google review</span>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+            <div className="guest-reviews-carousel-controls">
+              <button
+                className="guest-carousel-arrow"
+                type="button"
+                onClick={() => moveReview(-1)}
+                aria-label="Previous review"
+              >
+                <ChevronLeft size={19} />
+              </button>
+              <div className="guest-review-pagination" aria-label="Choose a review">
+                {guestReviews.map((review, index) => (
+                  <button
+                    className={index === activeReviewIndex ? 'is-active' : ''}
+                    key={review.name}
+                    type="button"
+                    onClick={() => setActiveReviewIndex(index)}
+                    aria-label={`Show review ${index + 1} of ${guestReviews.length}: ${review.name}`}
+                    aria-current={index === activeReviewIndex ? 'true' : undefined}
+                  />
+                ))}
+              </div>
+              <button
+                className="guest-carousel-arrow"
+                type="button"
+                onClick={() => moveReview(1)}
+                aria-label="Next review"
+              >
+                <ChevronRight size={19} />
+              </button>
+            </div>
           </div>
 
           <div className="guest-reviews-actions">
-            <button
-              className="guest-reviews-more"
-              type="button"
-              onClick={() => setShowAllReviews((showing) => !showing)}
-              aria-expanded={showAllReviews}
-              aria-controls="guest-reviews-grid"
-            >
-              {showAllReviews ? 'Show Fewer Reviews' : 'View More Reviews'}
-              <ChevronDown className={showAllReviews ? 'is-expanded' : ''} size={17} />
-            </button>
             <a
               className="guest-reviews-google-cta"
               href={googleBusinessProfileUrl}
