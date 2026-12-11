@@ -85,12 +85,65 @@ const services = [
     image: '/assets/Images/Coridor.webp',
   },
 ];    
+
+const guestReviews = [
+  {
+    name: 'Black&white Citizen',
+    text: 'Friendly staff and nice rooms, will come again.',
+    experience: 'Friendly service and comfortable accommodation.',
+  },
+  {
+    name: 'Bisrat Abera',
+    text: "I had fet'ira for breakfast. It was superb. I have known the Lema family for two decades. Very humble guys. Keep up the good work. I can't wait to see the new rooms.",
+    experience: 'Breakfast, hospitality, and long-standing trust.',
+  },
+  {
+    name: 'Angel of God Angel',
+    text: 'Very nice and comfortable place. Food very nice, breakfast very nice.',
+    experience: 'Food quality and a comfortable atmosphere.',
+  },
+  {
+    name: 'Biruk Bekele',
+    text: 'The rooms are clean and comfortable.',
+    experience: 'Room comfort and cleanliness.',
+  },
+  {
+    name: 'Uwe Anke',
+    text: 'For Ethiopia, this is a good and reasonably priced mid-range hotel. The staff is very friendly. The food is tasty.',
+    experience: 'Service, food, and value for money.',
+  },
+  {
+    name: 'Kurabachew Abiyu',
+    text: 'Lemma Hotel is the best place for those who want to have a lovely time.',
+    experience: 'Overall stay and atmosphere.',
+  },
+  {
+    name: 'Mitiku Eromo',
+    text: 'Good location and service.',
+    experience: 'Location and customer service.',
+  },
+];
+
+const googleBusinessProfileUrl =
+  'https://www.google.com/maps/place/Lema+International+Hotel/@7.5446884,37.850863,264m/data=!3m1!1e3!4m9!3m8!1s0x17b237240fe131e3:0x74ce14b211d7047b!5m2!4m1!1i2!8m2!3d7.5445237!4d37.8507923!16s%2Fg%2F11h3ftlssx?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D';
+
+function GoogleMark() {
+  return (
+    <svg className="google-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+      <path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 38.05 47 31.9 47 24.55z" />
+      <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.75-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z" />
+      <path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.44-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.97 6.19C6.51 42.62 14.62 48 24 48z" />
+    </svg>
+  );
+}
      
 export default function Home({ onBook }: { onBook: () => void }) {
   const { lang } = useLang();
   const [heroIndex, setHeroIndex] = useState(0);
   const [isVideoOpen, setIsVideoOpen] = useState(false);
   const [activeService, setActiveService] = useState<string | null>(null);
+  const [showAllReviews, setShowAllReviews] = useState(false);
     
   useEffect(() => {
     setHeroIndex(0);
@@ -274,6 +327,89 @@ export default function Home({ onBook }: { onBook: () => void }) {
         </div>
       </section>
 
+      <section className="guest-reviews-section" aria-labelledby="guest-reviews-title">
+        <div className="guest-reviews-inner">
+          <div className="guest-reviews-heading">
+            <div>
+              <p className="eyebrow">Guest reviews</p>
+              <h2 id="guest-reviews-title">What Our Guests Say</h2>
+              <p className="guest-reviews-intro">
+                Genuine experiences, warm hospitality, and memorable stays at Lema International Hotel.
+              </p>
+            </div>
+            <div className="google-rating">
+              <div className="google-rating-brand">
+                <GoogleMark />
+                <span>Google</span>
+              </div>
+              <p className="google-rating-score"><strong>4.2</strong> <span>/ 5.0</span></p>
+              <div className="google-rating-stars" role="img" aria-label="4.2 out of 5 stars">
+                {[0, 1, 2, 3].map((star) => (
+                  <Star key={star} size={19} fill="currentColor" />
+                ))}
+                <span className="google-rating-partial-star">
+                  <Star size={19} />
+                  <span><Star size={19} fill="currentColor" /></span>
+                </span>
+              </div>
+              <p className="google-review-count">53 Google Reviews</p>
+              <a
+                className="google-rating-link"
+                href={googleBusinessProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read All Google Reviews <ArrowUpRight size={15} />
+              </a>
+            </div>
+          </div>
+
+          <div className="guest-reviews-grid" id="guest-reviews-grid">
+            {guestReviews.slice(0, showAllReviews ? guestReviews.length : 3).map((review) => (
+              <article className="guest-review-card" key={review.name}>
+                <div className="guest-review-stars" role="img" aria-label="5 out of 5 stars">
+                  {Array.from({ length: 5 }, (_, index) => (
+                    <Star key={index} size={15} fill="currentColor" />
+                  ))}
+                </div>
+                <blockquote>{review.text}</blockquote>
+                <p className="guest-review-experience">
+                  <span>Guest experience</span>
+                  {review.experience}
+                </p>
+                <div className="guest-review-footer">
+                  <strong>{review.name}</strong>
+                  <span className="guest-review-source"><GoogleMark />Google review</span>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="guest-reviews-actions">
+            <button
+              className="guest-reviews-more"
+              type="button"
+              onClick={() => setShowAllReviews((showing) => !showing)}
+              aria-expanded={showAllReviews}
+              aria-controls="guest-reviews-grid"
+            >
+              {showAllReviews ? 'Show Fewer Reviews' : 'View More Reviews'}
+              <ChevronDown className={showAllReviews ? 'is-expanded' : ''} size={17} />
+            </button>
+            <a
+              className="guest-reviews-google-cta"
+              href={googleBusinessProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <GoogleMark />
+              Read All Reviews on Google
+              <ArrowUpRight size={16} />
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section className="dining-section section-pad">
         <div className="dining-copy">
           <p className="eyebrow">{tr(t.sections.diningEyebrow, lang)}</p>
@@ -283,16 +419,6 @@ export default function Home({ onBook }: { onBook: () => void }) {
         </div>
         <div className="dining-image" style={{ backgroundImage: `url(${photos.dining})` }}>
           <span>{tr(t.menu.breakfast, lang)} · {tr(t.menu.lunch, lang)} · {tr(t.menu.dinner, lang)}</span>
-        </div>
-      </section>
-
-      <section className="quote-section">
-        <div className="quote-mark">"</div>
-        <blockquote>{tr(t.hero.copy, lang)}</blockquote>
-        <div className="quote-author">
-          <span className="avatar">N</span>
-          <span><strong>Nardos M.</strong><small>Guest since 2024</small></span>
-          <div className="stars"><Star size={13} fill="currentColor" /><Star size={13} fill="currentColor" /><Star size={13} fill="currentColor" /><Star size={13} fill="currentColor" /><Star size={13} fill="currentColor" /></div>
         </div>
       </section>
 
