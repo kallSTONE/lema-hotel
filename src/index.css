@@ -1856,6 +1856,32 @@ img {
   transform: scale(1);
 }
 
+.guest-review-author {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.guest-review-avatar {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--gold-dark);
+}
+
+.guest-review-author strong {
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .guest-review-stars {
   display: flex;
   gap: 2px;
@@ -1893,16 +1919,10 @@ img {
 .guest-review-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 12px;
   padding-top: 14px;
   border-top: 1px solid var(--line);
-}
-
-.guest-review-footer > strong {
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 600;
 }
 
 .guest-review-source {

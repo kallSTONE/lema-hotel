@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Coffee, Play, Sparkles, Star, Utensils, X, Bed, UtensilsCrossed, Building2, Wifi } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Coffee, Play, Sparkles, Star, Utensils, UserRound, X, Bed, UtensilsCrossed, Building2, Wifi } from 'lucide-react';
 import { useLang } from '@/context/LangContext';
 import { t, tr, rooms } from '@/data/content';
    
@@ -387,6 +387,12 @@ export default function Home({ onBook }: { onBook: () => void }) {
                     aria-label={`Review ${reviewIndex + 1} of ${guestReviews.length} by ${review.name}`}
                     aria-hidden={!isActive}
                   >
+                    <div className="guest-review-author">
+                      <span className="guest-review-avatar" aria-hidden="true">
+                        <UserRound size={19} />
+                      </span>
+                      <strong>{review.name}</strong>
+                    </div>
                     <div className="guest-review-stars" role="img" aria-label="5 out of 5 stars">
                       {Array.from({ length: 5 }, (_, index) => (
                         <Star key={index} size={15} fill="currentColor" />
@@ -398,7 +404,6 @@ export default function Home({ onBook }: { onBook: () => void }) {
                       {review.experience}
                     </p>
                     <div className="guest-review-footer">
-                      <strong>{review.name}</strong>
                       <span className="guest-review-source"><GoogleMark />Google review</span>
                     </div>
                   </article>
