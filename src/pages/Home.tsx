@@ -270,29 +270,20 @@ export default function Home({ onBook }: { onBook: () => void }) {
         <button onClick={onBook}>{tr(t.booking.check, lang)}</button>
       </section>
 
-      <section className="intro section-pad">
-        <div className="intro-mark">L</div>
-        <div>
-          <p className="eyebrow">{tr(t.sections.stayEyebrow, lang)}</p>
-          <h2>{tr(t.sections.stayTitle1, lang)}<br /><em>{tr(t.sections.stayTitle2, lang)}</em></h2>
-        </div>
-        <div className="intro-copy">
-          <p>{tr(t.hero.copy, lang)}</p>
-          <Link className="text-link" to="/rooms">{tr(t.sections.viewAll, lang)} <ArrowUpRight size={16} /></Link>
-        </div>
-      </section>
-
       <section className="feature-section section-pad" id="stay">
         <div className="section-heading">
-          <div>
+          <div className="section-heading-main">
             <p className="eyebrow">{tr(t.sections.stayEyebrow, lang)}</p>
             <h2>{tr(t.sections.stayTitle1, lang)}<br /><em>{tr(t.sections.stayTitle2, lang)}</em></h2>
+            <p className="section-lead">{tr(t.rooms.subtitle, lang)}</p>
           </div>
           <Link className="text-link" to="/rooms">{tr(t.sections.viewAll, lang)} <ArrowUpRight size={16} /></Link>
         </div>
         <div className="room-grid">
-          <article className="room-card featured-room">
-            <img src={photos.room} alt={tr(rooms[0].name, lang)} />
+          <article className="room-card">
+            <div className="room-card-media">
+              <img src={photos.room} alt={tr(rooms[0].name, lang)} />
+            </div>
             <div className="room-info">
               <div>
                 <p className="eyebrow">01 / 03</p>
@@ -303,7 +294,9 @@ export default function Home({ onBook }: { onBook: () => void }) {
             </div>
           </article>
           <article className="room-card">
-            <img src={photos.roomTwo} alt={tr(rooms[1].name, lang)} />
+            <div className="room-card-media">
+              <img src={photos.roomTwo} alt={tr(rooms[1].name, lang)} />
+            </div>
             <div className="room-info">
               <div>
                 <p className="eyebrow">02 / 03</p>
@@ -316,20 +309,22 @@ export default function Home({ onBook }: { onBook: () => void }) {
         </div>
       </section>
 
-      <section className="experience-grid">
-        <div className="experience-image" style={{ backgroundImage: `url(${photos.pool})` }}>
-          <div className="image-label">{tr(t.sections.expTitle1, lang)}<br /><span>{tr(t.sections.expTitle2, lang)}</span></div>
-        </div>
-        <div className="experience-copy">
-          <p className="eyebrow">{tr(t.sections.expEyebrow, lang)}</p>
-          <h2>{tr(t.sections.expTitle1, lang)}<br /><em>{tr(t.sections.expTitle2, lang)}</em></h2>
-          <p>{tr(t.hero.copy, lang)}</p>
-          <div className="amenity-list">
-            <div><Coffee size={21} /><span>{tr(t.about.value1, lang)}<small>{tr(t.about.value1Desc, lang)}</small></span></div>
-            <div><Utensils size={21} /><span>{tr(t.sections.diningTitle1, lang)}<small>{tr(t.sections.diningTitle2, lang)}</small></span></div>
-            <div><Sparkles size={21} /><span>{tr(t.about.value3, lang)}<small>{tr(t.about.value3Desc, lang)}</small></span></div>
+      <section className="experience-section section-pad">
+        <div className="experience-grid">
+          <div className="experience-image" style={{ backgroundImage: `url(${photos.pool})` }}>
+            <div className="image-label">{tr(t.sections.expTitle1, lang)}<br /><span>{tr(t.sections.expTitle2, lang)}</span></div>
           </div>
-          <Link className="text-link" to="/menu">{tr(t.sections.diningTitle1, lang)} <ArrowUpRight size={16} /></Link>
+          <div className="experience-copy">
+            <p className="eyebrow">{tr(t.sections.expEyebrow, lang)}</p>
+            <h2>{tr(t.sections.expTitle1, lang)}<br /><em>{tr(t.sections.expTitle2, lang)}</em></h2>
+            <p>{tr(t.hero.copy, lang)}</p>
+            <div className="amenity-list">
+              <div><Coffee size={21} /><span>{tr(t.about.value1, lang)}<small>{tr(t.about.value1Desc, lang)}</small></span></div>
+              <div><Utensils size={21} /><span>{tr(t.sections.diningTitle1, lang)}<small>{tr(t.sections.diningTitle2, lang)}</small></span></div>
+              <div><Sparkles size={21} /><span>{tr(t.about.value3, lang)}<small>{tr(t.about.value3Desc, lang)}</small></span></div>
+            </div>
+            <Link className="text-link" to="/menu">{tr(t.sections.diningTitle1, lang)} <ArrowUpRight size={16} /></Link>
+          </div>
         </div>
       </section>
 
@@ -458,21 +453,23 @@ export default function Home({ onBook }: { onBook: () => void }) {
       </section>
 
       <section className="dining-section section-pad">
-        <div className="dining-copy">
-          <p className="eyebrow">{tr(t.sections.diningEyebrow, lang)}</p>
-          <h2>{tr(t.sections.diningTitle1, lang)}<br /><em>{tr(t.sections.diningTitle2, lang)}</em></h2>
-          <p>{tr(t.menu.subtitle, lang)}</p>
-          <Link className="text-link" to="/menu">{tr(t.nav.menu, lang)} <ArrowUpRight size={16} /></Link>
-        </div>
-        <div className="dining-image" style={{ backgroundImage: `url(${photos.dining})` }}>
-          <span>{tr(t.menu.breakfast, lang)} · {tr(t.menu.lunch, lang)} · {tr(t.menu.dinner, lang)}</span>
+        <div className="dining-inner">
+          <div className="dining-copy">
+            <p className="eyebrow">{tr(t.sections.diningEyebrow, lang)}</p>
+            <h2>{tr(t.sections.diningTitle1, lang)}<br /><em>{tr(t.sections.diningTitle2, lang)}</em></h2>
+            <p>{tr(t.menu.subtitle, lang)}</p>
+            <Link className="text-link" to="/menu">{tr(t.nav.menu, lang)} <ArrowUpRight size={16} /></Link>
+          </div>
+          <div className="dining-image" style={{ backgroundImage: `url(${photos.dining})` }}>
+            <span>{tr(t.menu.breakfast, lang)} · {tr(t.menu.lunch, lang)} · {tr(t.menu.dinner, lang)}</span>
+          </div>
         </div>
       </section>
 
       {/* CULTURAL TOUR SECTION */}
-      <section className="cultural-section">
+      <section className="cultural-section section-pad">
         <div className="cultural-grid">
-          {culturalTours.map((tour, index) => (
+          {culturalTours.map((tour) => (
             <article className="cultural-card" key={tour.image}>
               <img
                 src={tour.image}
@@ -494,17 +491,19 @@ export default function Home({ onBook }: { onBook: () => void }) {
 
 
       <section className="gallery-section section-pad">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">{tr(t.sections.galleryEyebrow, lang)}</p>
-            <h2>{tr(t.sections.galleryTitle1, lang)}<br /><em>{tr(t.sections.galleryTitle2, lang)}</em></h2>
+        <div className="section-inner">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">{tr(t.sections.galleryEyebrow, lang)}</p>
+              <h2>{tr(t.sections.galleryTitle1, lang)}<br /><em>{tr(t.sections.galleryTitle2, lang)}</em></h2>
+            </div>
+            <Link className="text-link" to="/gallery">{tr(t.nav.gallery, lang)} <ArrowUpRight size={16} /></Link>
           </div>
-          <Link className="text-link" to="/gallery">{tr(t.nav.gallery, lang)} <ArrowUpRight size={16} /></Link>
-        </div>
-        <div className="gallery-grid">
-          <img className="gallery-large" src={photos.spa} alt="Spa" />
-          <img src={photos.pool} alt="Pool" />
-          <img src={rooms[1].image} alt="Room" />
+          <div className="gallery-grid">
+            <img className="gallery-large" src={photos.spa} alt="Spa" />
+            <img src={photos.pool} alt="Pool" />
+            <img src={rooms[1].image} alt="Room" />
+          </div>
         </div>
       </section>
 
