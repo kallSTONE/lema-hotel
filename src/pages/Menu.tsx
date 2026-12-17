@@ -33,7 +33,7 @@ export default function Menu() {
             ))}
           </div>
         </div>
-        <div className="menu-grid border border-red-800">
+        <div className="menu-grid">
           {filtered.length === 0 ? (
             <p className="no-results">{tr(t.menu.noResults, lang)}</p>
           ) : (
