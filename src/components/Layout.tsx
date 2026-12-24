@@ -1,6 +1,6 @@
-import { useState, useEffect, FormEvent, ReactNode } from 'react';
+import { useState, FormEvent, ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Bell, Check, ChevronDown, Globe, LayoutDashboard, MapPin, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, Globe, LayoutDashboard, MapPin, Menu, X } from 'lucide-react';
 import { useLang } from '@/context/LangContext'; 
 import { t, rooms, type Lang } from '@/data/content'; 
   
@@ -90,9 +90,10 @@ export function Navbar({ onBook, chromeVisible }: { onBook: () => void; chromeVi
     { to: '/about', label: tr(t.nav.about, lang) },
     { to: '/nearby', label: tr(t.nav.nearby, lang) },
   ];
+  const isHeroHeaderPage = location.pathname === '/' || /^\/rooms\/[^/]+$/.test(location.pathname);
   return (
     <>
-      <header className={`nav-wrap ${location.pathname === '/' ? 'home-chrome' : ''} ${chromeVisible ? 'is-visible' : 'is-hidden'}`}>
+      <header className={`nav-wrap ${isHeroHeaderPage ? 'home-chrome' : ''} ${chromeVisible ? 'is-visible' : 'is-hidden'}`}>
         <Link className="brand" to="/">
           <img src="/logo.png" alt="Lema Hotel Hossana" />
           <span>{tr(t.nav.brand, lang)}</span>

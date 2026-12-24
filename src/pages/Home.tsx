@@ -280,7 +280,7 @@ export default function Home({ onBook }: { onBook: () => void }) {
           <Link className="text-link" to="/rooms">{tr(t.sections.viewAll, lang)} <ArrowUpRight size={16} /></Link>
         </div>
         <div className="room-grid">
-          <article className="room-card">
+          <Link to={`/rooms/${rooms[0].id}`} className="room-card">
             <div className="room-card-media">
               <img src={photos.room} alt={tr(rooms[0].name, lang)} />
             </div>
@@ -292,8 +292,8 @@ export default function Home({ onBook }: { onBook: () => void }) {
               </div>
               <div className="price">{tr(t.rooms.from, lang)} <strong>ETB {rooms[0].price.toLocaleString()}</strong> <ArrowUpRight size={17} /></div>
             </div>
-          </article>
-          <article className="room-card">
+          </Link>
+          <Link to={`/rooms/${rooms[1].id}`} className="room-card">
             <div className="room-card-media">
               <img src={photos.roomTwo} alt={tr(rooms[1].name, lang)} />
             </div>
@@ -305,7 +305,7 @@ export default function Home({ onBook }: { onBook: () => void }) {
               </div>
               <div className="price">{tr(t.rooms.from, lang)} <strong>ETB {rooms[1].price.toLocaleString()}</strong> <ArrowUpRight size={17} /></div>
             </div>
-          </article>
+          </Link>
         </div>
       </section>
 
