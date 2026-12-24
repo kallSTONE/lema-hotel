@@ -3399,10 +3399,61 @@ footer .footer-brand {
 }
 
 .share-dialog-desc {
-  margin: 10px 0 20px;
+  margin: 10px 0 16px;
   font-size: 13.5px;
   line-height: 1.6;
   color: var(--muted);
+}
+
+.share-preview-card {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+}
+
+.share-preview-card img {
+  width: 96px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+.share-preview-body {
+  min-width: 0;
+}
+
+.share-preview-body strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.share-preview-body p {
+  margin: 4px 0 5px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.share-preview-body span {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold-dark);
 }
 
 .share-social-grid {

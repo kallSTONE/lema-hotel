@@ -87,6 +87,35 @@ export default function RoomDetail({ onBook }: { onBook: () => void }) {
 
   const shareUrl =
     typeof window !== 'undefined' ? window.location.href : `https://lemahotel.com/rooms/${id ?? ''}`;
+  const roomImageUrl =
+    typeof window !== 'undefined' && room
+      ? new URL(room.image, window.location.origin).href
+      : room?.image ?? '';
+
+  useEffect(() => {
+    if (!room) return;
+    const title = `${tr(room.name, lang)} · Lema Hotel`;
+    const description = tr(room.desc, lang);
+    const imageUrl = new URL(room.image, window.location.origin).href;
+
+    document.title = title;
+
+    const setMeta = (attr: 'property' | 'name', key: string, content: string) => {
+      let tag = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute(attr, key);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute('content', content);
+    };
+
+    setMeta('property', 'og:title', title);
+    setMeta('property', 'og:description', description);
+    setMeta('property', 'og:image', imageUrl);
+    setMeta('property', 'og:url', window.location.href);
+    setMeta('name', 'twitter:image', imageUrl);
+  }, [room, lang]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -155,18 +184,20 @@ export default function RoomDetail({ onBook }: { onBook: () => void }) {
   }
 
   const roomName = tr(room.name, lang);
-  const shareText = `${roomName} · Lema Hotel Hossana`;
+  const roomDesc = tr(room.desc, lang);
+  const shareText = `${roomName} · ${room.bed} · ${tr(room.view, lang)} · ETB ${room.price.toLocaleString()}/night — Lema Hotel Hossana`;
+  const shareRichPayload = `${shareText}\n${shareUrl}\n${roomImageUrl}`;
   const { id: youtubeId, isPortraitSource } = parseYouTubeVideo(room.videoUrl);
   const storyEmbedUrl = buildStoryEmbedUrl(youtubeId);
   const otherRooms = rooms.filter((r) => r.id !== room.id).slice(0, 3);
 
-  const copyShareUrl = async (feedbackMessage?: string) => {
+  const copyText = async (text: string, feedbackMessage?: string) => {
     try {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(shareUrl);
+        await navigator.clipboard.writeText(text);
       } else {
         const input = document.createElement('input');
-        input.value = shareUrl;
+        input.value = text;
         document.body.appendChild(input);
         input.select();
         document.execCommand('copy');
@@ -181,28 +212,64 @@ export default function RoomDetail({ onBook }: { onBook: () => void }) {
     }
   };
 
+  const tryNativeShareWithImage = async (): Promise<boolean> => {
+    if (typeof navigator === 'undefined' || !navigator.share) return false;
+    try {
+      const response = await fetch(room.image);
+      const blob = await response.blob();
+      const ext = blob.type.includes('png') ? 'png' : blob.type.includes('jpeg') ? 'jpg' : 'webp';
+      const imageFile = new File([blob], `${room.id}.${ext}`, { type: blob.type || 'image/webp' });
+      const shareData: ShareData = {
+        title: `${roomName} · Lema Hotel`,
+        text: shareText,
+        url: shareUrl,
+        files: [imageFile],
+      };
+
+      if (navigator.canShare?.({ files: [imageFile] })) {
+        await navigator.share(shareData);
+        return true;
+      }
+    } catch {
+      // Fall back to social URL / clipboard copy if Web Share with files is canceled or unsupported
+    }
+    return false;
+  };
+
   const handleSocialShare = async (platform: 'facebook' | 'telegram' | 'imo' | 'instagram') => {
     const encodedUrl = encodeURIComponent(shareUrl);
     const encodedText = encodeURIComponent(shareText);
 
     if (platform === 'facebook') {
-      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`, '_blank', 'noopener,noreferrer');
+      window.open(
+        `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}&quote=${encodedText}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
       return;
     }
 
     if (platform === 'telegram') {
-      window.open(`https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`, '_blank', 'noopener,noreferrer');
+      window.open(
+        `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
       return;
     }
 
     if (platform === 'imo') {
-      await copyShareUrl('Link copied — paste it into imo to share.');
+      const sharedNatively = await tryNativeShareWithImage();
+      if (sharedNatively) return;
+      await copyText(shareRichPayload, 'Room link, details & photo link copied — paste into imo to share.');
       window.open('https://imo.im/', '_blank', 'noopener,noreferrer');
       return;
     }
 
     if (platform === 'instagram') {
-      await copyShareUrl('Link copied — paste it into Instagram to share.');
+      const sharedNatively = await tryNativeShareWithImage();
+      if (sharedNatively) return;
+      await copyText(shareRichPayload, 'Room link, details & photo link copied — paste into Instagram to share.');
       window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
     }
   };
@@ -425,6 +492,17 @@ export default function RoomDetail({ onBook }: { onBook: () => void }) {
 
           <p className="share-dialog-desc">{tr(t.rooms.shareDesc, lang)}</p>
 
+          <div className="share-preview-card">
+            <img src={room.image} alt={roomName} />
+            <div className="share-preview-body">
+              <strong>{roomName}</strong>
+              <p>{roomDesc}</p>
+              <span>
+                {room.bed} · {tr(room.view, lang)} · ETB {room.price.toLocaleString()}
+              </span>
+            </div>
+          </div>
+
           <div className="share-social-grid">
             <button
               type="button"
@@ -482,7 +560,7 @@ export default function RoomDetail({ onBook }: { onBook: () => void }) {
             <button
               type="button"
               className="share-copy-btn"
-              onClick={() => copyShareUrl()}
+              onClick={() => copyText(shareUrl)}
             >
               {copied ? (
                 <>
